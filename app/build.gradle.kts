@@ -1,3 +1,5 @@
+// build.gradle.kts (完整内容)
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -13,7 +15,7 @@ android {
         minSdk = 26
         targetSdk = 34
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -52,6 +54,10 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
 
-    // 修正点：添加 Gson 依赖用于处理数据持久化
+    // 数据持久化
     implementation("com.google.code.gson:gson:2.10.1")
+
+    // 如果你后续想解决中文乱码并让PDF排版更精美，
+    // 到时候可以考虑取消下面这一行的注释 (目前先保持现状):
+    // implementation("com.itextpdf:itext7-core:7.2.5")
 }
